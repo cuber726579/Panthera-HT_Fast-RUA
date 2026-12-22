@@ -1,0 +1,12 @@
+{
+  "api": "openai",
+  "api_base": "http://127.0.0.1:48710/v1",
+  "api_key_file": "~/.config/rua_harness/api-key",
+  "model": "fast-rua-qwen27b",
+  "responses": false,
+  "stream": false,
+  "max_turns": 60,
+  "budget_s": 1800,
+  "max_tokens": 4096,
+  "sam3_url": "http://127.0.0.1:18300"
+}

@@ -1,0 +1,336 @@
+{
+  "description": "HighTorque Panthera-HT 6-DoF (v1 Panthera-HT_SDK, USB-CDC /dev/ttyACM) + parallel gripper + wrist D405 configuration for Fast-RUA.",
+  "serial_port": "/dev/ttyACM",
+  "panthera_sdk_dir": "../Panthera-HT_SDK/panthera_python",
+  "follower_config_path": "../Panthera-HT_SDK/panthera_python/robot_param/Follower.yaml",
+  "urdf_path": "../Panthera-HT_SDK/panthera_python/Panthera-HT_description_V1.1.0/urdf/Panthera-HT_description_V1.1.0_follower.urdf",
+  "control_rpc": "tcp://127.0.0.1:4243",
+  "pen_tip_offset_m": 0.02,
+  "motion_speed_m_s": 0.12,
+  "mit_kp": [
+    30.0,
+    50.0,
+    60.0,
+    25.0,
+    15.0,
+    10.0
+  ],
+  "mit_kd": [
+    3.0,
+    5.0,
+    6.0,
+    2.5,
+    1.5,
+    1.0
+  ],
+  "tool_frame": {
+    "flange_link": "link6",
+    "tcp_link": "gripper_center_link",
+    "T_tcp_link_offset": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "gripper": {
+    "max_width_m": 0.082,
+    "open_pos_rad": 1.6,
+    "close_pos_rad": 0.0,
+    "pad_advance_m": 0.0,
+    "default_vel_rad_s": 0.5,
+    "default_max_torque_nm": 2.5
+  },
+  "cameras": [
+    {
+      "role": "head",
+      "backend": "realsense",
+      "serial": "153122074552",
+      "fps": 30,
+      "image_size": [
+        1280,
+        720
+      ],
+      "output_size": [
+        640,
+        360
+      ],
+      "translation_units": "meters",
+      "K": [
+        [
+          910.51001,
+          0.0,
+          652.724731
+        ],
+        [
+          0.0,
+          910.847656,
+          366.923096
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "transform_name": "T_base_camera",
+      "transform": [
+        [
+          -0.04175035,
+          -0.90122358,
+          0.43133857,
+          0.04677778
+        ],
+        [
+          -0.99902617,
+          0.03148966,
+          -0.03090487,
+          -0.16879726
+        ],
+        [
+          0.01426949,
+          -0.43220881,
+          -0.90166065,
+          0.65796435
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "role": "wrist",
+      "backend": "realsense",
+      "model": "D405",
+      "serial": "260522273111",
+      "fps": 30,
+      "image_size": [
+        1280,
+        720
+      ],
+      "output_size": [
+        640,
+        360
+      ],
+      "translation_units": "meters",
+      "K": [
+        [
+          645.0,
+          0.0,
+          640.0
+        ],
+        [
+          0.0,
+          645.0,
+          360.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "transform_name": "T_flange_camera",
+      "use_urdf_extrinsic": true,
+      "urdf_parent_link": "link6",
+      "urdf_camera_joint": "camera_joint",
+      "urdf_camera_link": "camera_link",
+      "extrinsic_delta": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "table_guard": {
+    "enabled": true,
+    "table_z_m": 0.008,
+    "clearance_m": 0.005,
+    "scope": "controller_ee_only"
+  },
+  "workspace_bounds": {
+    "enabled": true,
+    "x_m": [
+      0.12,
+      0.62
+    ],
+    "y_m": [
+      -0.42,
+      0.42
+    ],
+    "z_m": [
+      0.005,
+      0.65
+    ]
+  },
+  "calibration_review": {
+    "status": "approved",
+    "method": "wrist-bridge",
+    "board": "5x5 DICT_5X5_100 sq=20.0mm mk=12.0mm",
+    "top_detect_stats": {
+      "frames": 10,
+      "mean_markers": 7.5,
+      "mean_corners": 7.8,
+      "mean_reproj_px": 0.115,
+      "frame_spread_mm": 1.42,
+      "frame_rot_spread_deg": 1.107
+    },
+    "wrist_bridge_poses": 4,
+    "wrist_bridge_spread_mm": 5.888,
+    "wrist_bridge_rot_spread_deg": 1.243,
+    "verified_table_z_m": 0.008,
+    "verified_board_z_m": 0.028
+  },
+  "max_joint_vel_rad_s": 0.5,
+  "max_joint_jump_deg": 95.0,
+  "home_joints_rad": [
+    0.0,
+    0.85,
+    1.35,
+    -0.95,
+    0.0,
+    0.0
+  ],
+  "park_joints_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "friction_comp": {
+    "enabled": true,
+    "fc_nm": [
+      0.25,
+      0.25,
+      0.2,
+      0.12,
+      0.08,
+      0.06
+    ],
+    "fv_nms": [
+      0.08,
+      0.08,
+      0.06,
+      0.04,
+      0.03,
+      0.02
+    ],
+    "vel_deadband_rad_s": 0.02
+  },
+  "impedance_writing": {
+    "k_tangent_n_m": 90.0,
+    "d_tangent_ns_m": 4.5,
+    "k_normal_n_m": 50.0,
+    "d_normal_ns_m": 3.0,
+    "k_rot_nm_rad": 4.0,
+    "d_rot_nms_rad": 0.35,
+    "normal_force_n": 3.0,
+    "max_normal_force_n": 4.5,
+    "max_tangent_force_n": 25.0,
+    "max_penetration_m": 0.012,
+    "lift_m": 0.015,
+    "touch_speed_m_s": 0.025,
+    "write_speed_m_s": 0.045,
+    "travel_speed_m_s": 0.08,
+    "retract_speed_m_s": 0.06,
+    "step_m": 0.002,
+    "joint_kd_damping": [
+      0.4,
+      0.4,
+      0.3,
+      0.2,
+      0.15,
+      0.1
+    ],
+    "mode": "mit_compliant",
+    "write_mit_kp": [
+      20.0,
+      34.0,
+      40.0,
+      16.0,
+      10.0,
+      7.0
+    ],
+    "write_mit_kd": [
+      2.5,
+      4.0,
+      4.5,
+      2.0,
+      1.2,
+      0.8
+    ],
+    "max_press_torque_nm": 4.0,
+    "ramp_s": 0.08
+  },
+  "writing_plane": {
+    "p0": [
+      0.304501,
+      0.025635,
+      0.015489
+    ],
+    "u_hat": [
+      -0.016256,
+      -0.999867,
+      0.000921
+    ],
+    "v_hat": [
+      0.999848,
+      -0.01625,
+      0.006396
+    ],
+    "n_hat": [
+      -0.00638,
+      0.001025,
+      0.999979
+    ],
+    "width_m": 0.3542,
+    "height_m": 0.2665,
+    "default_tilt_deg": 12.0
+  }
+}
